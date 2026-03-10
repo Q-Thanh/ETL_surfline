@@ -21,9 +21,21 @@ Quá trình luân chuyển dữ liệu được thiết kế theo chuẩn ETL:
 * **Điều phối luồng (Orchestration):** Apache Airflow
 * **Triển khai (Containerization):** Docker & Docker Compose
 * **Trực quan hóa (Dashboard):** Streamlit, Plotly
+## Kết quả đạt được (Screenshots)
 
+### 1. Luồng ETL chạy thành công trên Apache Airflow
+Đây là minh chứng cho việc hệ thống được lập lịch và điều phối tự động không lỗi.
+![Airflow DAG Success Graph](image/airflow_success.jpg)
+
+### 2. Dữ liệu được lưu trữ chuẩn xác trong PostgreSQL
+Dữ liệu thô từ API đã được làm sạch và lưu vào bảng `wave_forecast`.
+![PostgreSQL Data Selection](image/postgres_data.jpg)
+
+### 3. Dashboard Trực quan hóa (Streamlit)
+Giao diện người dùng cuối, hiển thị biến động sóng theo thời gian thực.
+![Streamlit Dashboard Darkmode](image/dashboard_streamlit.jpg)
 ## Cấu trúc thư mục (Project Structure)
-
+```text
 surf_portfolio/
 ├── dags/
 │   └── surf_etl_dag.py        # File kịch bản lập lịch của Airflow
@@ -36,16 +48,3 @@ surf_portfolio/
 ├── docker-compose.yml         # File cấu hình hạ tầng Docker (Postgres & Airflow)
 └── README.md
 
-##  Kết quả đạt được (Screenshots)
-
-### 1. Luồng ETL chạy thành công trên Apache Airflow
-Đây là minh chứng cho việc hệ thống được lập lịch và điều phối tự động không lỗi.
-![Airflow DAG Success Graph](images/airflow_success.jpg)
-
-### 2. Dữ liệu được lưu trữ chuẩn xác trong PostgreSQL
-Dữ liệu thô từ API đã được làm sạch và lưu vào bảng `wave_forecast`.
-![PostgreSQL Data Selection](images/postgres_data.jpg)
-
-### 3. Dashboard Trực quan hóa (Streamlit)
-Giao diện người dùng cuối, hiển thị biến động sóng theo thời gian thực.
-![Streamlit Dashboard Darkmode](images/dashboard_streamlit.jpg)
