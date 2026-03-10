@@ -1,0 +1,21 @@
+# 1. Môi trường ảo (Chứa hàng ngàn file thư viện rất nặng, TUYỆT ĐỐI KHÔNG đẩy lên)
+venv/
+env/
+
+# 2. Các file rác do Python tự sinh ra trong quá trình chạy code
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 3. Các file cấu hình và nhật ký (log) do Airflow tự sinh ra 
+logs/
+airflow.cfg
+airflow.db
+webserver_config.py
+
+# 4. File rác của hệ điều hành (Giữ cho repo luôn sạch sẽ)
+.DS_Store
+Thumbs.db
+
+# 5. File chứa cấu hình cá nhân hoặc biến môi trường (mật khẩu, API keys...)
+.env

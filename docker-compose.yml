@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # 1. Dịch vụ Database
+  postgres_dw:
+    image: postgres:13
+    container_name: surf_postgres
+    environment:
+      POSTGRES_USER: de_user
+      POSTGRES_PASSWORD: de_password
+      POSTGRES_DB: surf_database
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. Quản đốc Airflow
+  airflow_standalone:
+    image: apache/airflow:2.7.1
+    container_name: surf_airflow
+    environment:
+      # Đây là cách "chuẩn bài" của Airflow để cài thêm thư viện
+      - _PIP_ADDITIONAL_REQUIREMENTS=pandas sqlalchemy psycopg2-binary requests
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+    command: standalone
+
+volumes:
+  postgres_data:
