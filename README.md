@@ -36,9 +36,9 @@ Giao diện người dùng cuối, hiển thị biến động sóng theo thời
 ![Streamlit Dashboard Darkmode](image/dashboard_streamlit.jpg)
 ## Cấu trúc thư mục (Project Structure)
 ```text
-surf_portfolio/
+ETL_surfline/
 ├── dags/
-│   └── surf_etl_dag.py        # File kịch bản lập lịch của Airflow
+│   └── surf_dag.py        # File kịch bản lập lịch của Airflow
 ├── src/
 │   ├── extract.py             # Script lấy dữ liệu từ API
 │   ├── transform.py           # Script làm sạch dữ liệu bằng Pandas
